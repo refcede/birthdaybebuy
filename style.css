@@ -1,0 +1,515 @@
+:root {
+    --soft-pink: #fce4ec;
+    --deep-pink: #f06292;
+    --white: #ffffff;
+    --text-dark: #4a4a4a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+/* --- MUSIC BUTTON BARU --- */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--deep-pink);
+    border: 2px solid var(--deep-pink);
+    box-shadow: 0 4px 10px rgba(240, 98, 146, 0.3);
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+    transform: scale(1.1);
+    background: var(--soft-pink);
+}
+
+.music-btn.playing {
+    background: var(--deep-pink);
+    color: var(--white);
+    animation: spin 4s linear infinite;
+    border: none;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* --- DEKORASI SUDUT LAYAR --- */
+.corner-dec {
+    position: fixed;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.7;
+    animation: float-tilt 4s ease-in-out infinite;
+}
+.top-left { top: 20px; left: 20px; }
+.bottom-right { bottom: 20px; right: 20px; animation-delay: 1.5s; }
+.top-right { top: 20px; right: 20px; animation-delay: 0.5s; }
+
+@keyframes float-tilt {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(15deg); }
+}
+
+/* --- PARTIKEL BACKGROUND --- */
+#heart-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    opacity: 0.3;
+    animation: floatParticle linear infinite;
+}
+
+@keyframes floatParticle {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.5; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* --- SCROLL REVEAL ANIMATION --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- LAYOUT SECTIONS --- */
+section {
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.two-tone-pink { 
+    background-color: var(--soft-pink); 
+    border-radius: 40px 40px 0 0; 
+    margin-top: -30px; 
+    padding-top: 100px; 
+    box-shadow: 0 -10px 20px rgba(240, 98, 146, 0.05); 
+}
+.two-tone-white { 
+    background-color: var(--white); 
+    border-radius: 40px 40px 0 0; 
+    margin-top: -30px; 
+    padding-top: 100px; 
+    box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.02); 
+}
+
+h1, h2 {
+    font-family: 'Dancing Script', cursive;
+    color: var(--deep-pink);
+    margin-bottom: 20px;
+}
+
+h1 { font-size: 4rem; }
+h2 { font-size: 3rem; }
+
+/* --- HERO SECTION --- */
+.hero {
+    height: auto;
+    min-height: 100vh;
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--white) 0%, var(--soft-pink) 100%);
+    position: relative;
+    padding-bottom: 50px;
+}
+
+.party-graphics {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.balloons {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-bottom: -30px; 
+    z-index: 1;
+}
+
+.balloon {
+    animation: float-balloon 3s ease-in-out infinite alternate;
+    transform-origin: bottom center;
+}
+
+.b1 { animation-delay: 0s; margin-right: -15px; }
+.b2 { animation-delay: 0.5s; z-index: 2; margin-bottom: 20px; }
+.b3 { animation-delay: 1s; margin-left: -15px; }
+
+@keyframes float-balloon {
+    0% { transform: translateY(0) rotate(-5deg); }
+    100% { transform: translateY(-15px) rotate(5deg); }
+}
+
+.hero-cake {
+    z-index: 3;
+    animation: pulse-cake 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 10px 15px rgba(240, 98, 146, 0.3));
+}
+
+@keyframes pulse-cake {
+    0%, 100% { transform: scale(1) translateY(0); }
+    50% { transform: scale(1.05) translateY(-5px); }
+}
+
+.date-new {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--deep-pink);
+    margin-bottom: 20px;
+    background: var(--soft-pink);
+    padding: 8px 25px;
+    border-radius: 30px;
+    border: 2px dashed var(--deep-pink);
+    display: inline-block;
+    letter-spacing: 2px;
+}
+
+/* --- KALENDER MEI 2026 --- */
+.calendar-container {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(240, 98, 146, 0.15);
+    margin: 10px auto 40px;
+    max-width: 320px;
+    border: 2px dashed var(--soft-pink);
+    position: relative;
+    z-index: 5;
+}
+
+.calendar-month {
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+    color: var(--deep-pink);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.day-name {
+    color: #a0a0a0;
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    width: 32px;
+    margin: 0 auto;
+    border-radius: 50%;
+    color: var(--text-dark);
+}
+
+.day.empty {
+    background: transparent;
+}
+
+.day.circled {
+    border: 2px solid #ff3366;
+    color: #ff3366;
+    font-weight: bold;
+    background-color: #fff0f5;
+    box-shadow: 0 0 12px rgba(255, 51, 102, 0.3);
+    animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 40px;
+    animation: bounce 1.5s infinite;
+    opacity: 0.7;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    60% { transform: translateY(-10px); }
+}
+
+/* --- KARTU UCAPAN (BIRTHDAY CARD DENGAN POLAROID) --- */
+.birthday-card {
+    background: var(--white);
+    max-width: 450px;
+    margin: 0 auto;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(240, 98, 146, 0.15);
+    border: 2px dashed var(--deep-pink);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.birthday-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(240, 98, 146, 0.25);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    border-bottom: 2px dotted var(--soft-pink);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.card-photo {
+    width: 110px;
+    background: white;
+    padding: 8px 8px 25px 8px; /* Area bawah yang lebar untuk polaroid */
+    border-radius: 4px;
+    flex-shrink: 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transform: rotate(-5deg); /* Efek miring */
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.card-photo:hover {
+    transform: rotate(0deg) scale(1.05); /* Interaksi saat dihover */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card-photo img {
+    width: 100%;
+    height: 95px;
+    object-fit: cover;
+    background: #eee;
+    display: block;
+}
+
+.card-info {
+    text-align: left;
+}
+
+.card-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.8rem;
+    color: var(--deep-pink);
+    margin-bottom: 5px;
+    line-height: 1;
+}
+
+.card-date {
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--deep-pink);
+    background: var(--soft-pink);
+    padding: 5px 15px;
+    border-radius: 20px;
+    display: inline-block;
+}
+
+.card-body {
+    text-align: center;
+    font-size: 0.95rem; /* Ukuran font sedikit dikecilkan agar pas di kartu */
+    line-height: 1.6; /* Jarak antar baris agar tidak berdempetan */
+    color: var(--text-dark);
+}
+
+/* Menambahkan jarak antar paragraf agar tidak menumpuk */
+.card-body p {
+    margin-bottom: 15px; 
+}
+
+.card-body p:last-of-type {
+    margin-bottom: 0; /* Menghilangkan jarak di paragraf paling bawah */
+}
+
+.card-signature {
+    margin-top: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--deep-pink);
+    font-weight: bold;
+}
+
+/* --- RUNDOWN --- */
+.rundown-container {
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: left;
+    background: #fffafa;
+    padding: 30px;
+    border-radius: 20px;
+    border: 2px dashed var(--soft-pink);
+}
+
+.event-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px dotted var(--deep-pink);
+    padding: 15px 0;
+    font-weight: 500;
+}
+.event-item:last-child { border-bottom: none; }
+
+/* --- DRESSCODE --- */
+.dresscode-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.dresscode-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: white;
+    padding: 15px 30px;
+    border-radius: 20px;
+    border: 2px dashed var(--deep-pink);
+    box-shadow: 0 5px 15px rgba(240, 98, 146, 0.1);
+}
+
+.plus-sign {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--deep-pink);
+}
+
+.dresscode-box {
+    display: inline-block;
+    border: 3px solid var(--deep-pink);
+    background: white;
+    padding: 15px 30px;
+    border-radius: 50px 0 50px 0;
+    box-shadow: 5px 5px 15px rgba(240, 98, 146, 0.15);
+    transition: transform 0.3s;
+}
+.dresscode-box:hover { transform: translateY(-5px); }
+
+.color-dot {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    margin: 0 5px;
+    vertical-align: middle;
+}
+.color-dot.chocolate { 
+    background: #8b5a2b; /* Warna coklat */
+}
+.color-dot.cream { background: #f5e6d3; border: 2px solid #d4b895; }
+
+/* --- GALLERY MOMENTS --- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.img-placeholder {
+    aspect-ratio: 1;
+    background: #fff0f5;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--deep-pink);
+    font-weight: bold;
+    border: 3px dashed var(--soft-pink);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.img-placeholder:hover {
+    transform: scale(1.08) rotate(3deg);
+    box-shadow: 0 10px 20px rgba(240, 98, 146, 0.2);
+    background: var(--soft-pink);
+}
+
+/* --- FOOTER --- */
+footer {
+    padding: 100px 20px;
+    background: linear-gradient(to bottom, var(--white), var(--soft-pink));
+    text-align: center;
+}
+
+.see-u { font-size: 4.5rem; }
+
+.btn-rsvp {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 40px;
+    background: var(--deep-pink);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 5px 15px rgba(240, 98, 146, 0.4);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-rsvp:hover { 
+    transform: scale(1.1) translateY(-5px); 
+    box-shadow: 0 10px 25px rgba(240, 98, 146, 0.6);
+}
